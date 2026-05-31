@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login kembali</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+        .container {
+            background: #fff;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            width: 360px;
+            text-align: center;
+            border-top: 5px solid #c0392b; /* Warna Pemasyarakatan Merah Bata */
+        }
+        h2 { color: #2c3e50; margin-bottom: 5px; font-size: 20px;}
+        p { color: #7f8c8d; font-size: 13px; margin-bottom: 25px;}
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #243b55;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+        button:hover { background: #141e30; }
+        .error { color: #c0392b; font-weight: bold; margin-top: 15px; display: none; font-size: 14px;}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>VERIFIKASI IDENTITAS KEMBALI</h2>
+    <p>Masukan Nama & Panggilan untuk membuka rekapan hasil ujian</p>
+    <input type="text" id="verify-username" placeholder="Masukkan Kembali Username">
+    <input type="text" id="verify-panggilan" placeholder="Masukkan Kembali Nama Panggilan">
+    <button onclick="verifyUser()">BUKA REKAP SKOR</button>
+    <div class="error" id="error-msg">Error: Username atau Nama Panggilan Salah!</div>
+</div>
+
+<script>
+    function verifyUser() {
+        const inputUser = document.getElementById('verify-username').value.trim();
+        const inputPanggil = document.getElementById('verify-panggilan').value.trim();
+
+        const correctUser = localStorage.getItem('username');
+        const correctPanggil = localStorage.getItem('panggilan');
+
+        if (inputUser === correctUser && inputPanggil === correctPanggil) {
+            window.location.href = "hasil.html";
+        } else {
+            document.getElementById('error-msg').style.display = "block";
+        }
+    }
+</script>
+
+</body>
+</html>

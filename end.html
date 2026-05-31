@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>End quiz</title>
+</head>
+
+<body style="text-align:center;font-family:Arial;padding-top:80px;background:#0f172a;color:white;">
+
+<h1>yey ujian uda beyes😹</h1>
+<p>Tamatlah sudah alkisah kami</p>
+
+<!-- 🎵 AUDIO -->
+<audio id="music" loop>
+  <source src="Tamatlah sudah.mp3" type="audio/mpeg">
+</audio>
+
+<br><br>
+
+<button onclick="stopMusic()">🔇 Stop Musik</button>
+
+<script>
+
+let music = document.getElementById("music");
+
+// cek apakah dari tombol END
+let play = localStorage.getItem("playMusic");
+
+if(play === "yes"){
+  music.play().catch(() => {
+    console.log("Browser blok autoplay, user harus klik");
+  });
+}
+
+// reset flag
+localStorage.removeItem("playMusic");
+
+function stopMusic(){
+  music.pause();
+  music.currentTime = 0;
+}
+
+</script>
+
+</body>
+</html>
